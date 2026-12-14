@@ -1,0 +1,19 @@
+# Downloaded source checkpoints and later edited model copies
+unaltered_weights/**
+!unaltered_weights/README.md
+edited_weights/**
+
+# Run artifacts and activation tensors can be large and may contain review text
+reports/baselines/**
+reports/activations/**
+reports/final_evaluation/**
+!reports/README.md
+!reports/ACTIVATION_STORAGE.md
+
+# Hugging Face dataset cache; keep its small provenance manifest
+data/hf_cache/**
+
+# Local Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]

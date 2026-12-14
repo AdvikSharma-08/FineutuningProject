@@ -1,0 +1,92 @@
+{
+  "dataset": {
+    "cache_dir": "/home/manu/FinetuningProject/data/hf_cache",
+    "dataset_id": "fancyzhx/yelp_polarity",
+    "downloaded_at_utc": "2026-12-14T14:59:11.470224+00:00",
+    "fingerprints": {
+      "test": "6b88d6ae2fccc7f2",
+      "train": "173205715b6f16bc"
+    },
+    "note": "The official test split is cached locally but is not used by baseline runs.",
+    "requested_revision": "main",
+    "rows_per_split": {
+      "test": 38000,
+      "train": 560000
+    }
+  },
+  "downloaded_at_utc": "2026-12-14T14:59:11.470255+00:00",
+  "models": [
+    {
+      "checkpoint": "M-FAC/bert-tiny-finetuned-sst2",
+      "config": {
+        "_name_or_path": "prajjwal1/bert-tiny",
+        "architectures": [
+          "BertForSequenceClassification"
+        ],
+        "attention_probs_dropout_prob": 0.1,
+        "classifier_dropout": null,
+        "finetuning_task": "sst2",
+        "gradient_checkpointing": false,
+        "hidden_act": "gelu",
+        "hidden_dropout_prob": 0.1,
+        "hidden_size": 128,
+        "initializer_range": 0.02,
+        "intermediate_size": 512,
+        "layer_norm_eps": 1e-12,
+        "max_position_embeddings": 512,
+        "model_type": "bert",
+        "num_attention_heads": 2,
+        "num_hidden_layers": 2,
+        "pad_token_id": 0,
+        "position_embedding_type": "absolute",
+        "problem_type": "single_label_classification",
+        "torch_dtype": "float32",
+        "transformers_version": "4.10.0.dev0",
+        "type_vocab_size": 2,
+        "use_cache": true,
+        "vocab_size": 30522
+      },
+      "download_method": "huggingface_hub.snapshot_download",
+      "parameter_count": null,
+      "requested_revision": "main",
+      "resolved_revision": "41ad6709ec46b414749b37daf49cf5ca1c7dba7c",
+      "saved_at_utc": "2026-12-14T14:58:08.932999+00:00"
+    },
+    {
+      "checkpoint": "M-FAC/bert-mini-finetuned-sst2",
+      "config": {
+        "_name_or_path": "prajjwal1/bert-mini",
+        "architectures": [
+          "BertForSequenceClassification"
+        ],
+        "attention_probs_dropout_prob": 0.1,
+        "classifier_dropout": null,
+        "finetuning_task": "sst2",
+        "gradient_checkpointing": false,
+        "hidden_act": "gelu",
+        "hidden_dropout_prob": 0.1,
+        "hidden_size": 256,
+        "initializer_range": 0.02,
+        "intermediate_size": 1024,
+        "layer_norm_eps": 1e-12,
+        "max_position_embeddings": 512,
+        "model_type": "bert",
+        "num_attention_heads": 4,
+        "num_hidden_layers": 4,
+        "pad_token_id": 0,
+        "position_embedding_type": "absolute",
+        "problem_type": "single_label_classification",
+        "torch_dtype": "float32",
+        "transformers_version": "4.10.0.dev0",
+        "type_vocab_size": 2,
+        "use_cache": true,
+        "vocab_size": 30522
+      },
+      "download_method": "huggingface_hub.snapshot_download",
+      "parameter_count": null,
+      "requested_revision": "main",
+      "resolved_revision": "431f327124d470b035264800d0eaabcc667979e2",
+      "saved_at_utc": "2026-12-14T14:58:15.284095+00:00"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+experiment:
+  id: experiment_001
+  name: sst2_to_yelp_polarity_baseline
+  purpose: >-
+    Measure transfer of compact SST-2 sentiment classifiers to Yelp Polarity
+    before any activation-guided analysis or weight editing.
+  seed: 20261214
+
+data:
+  dataset_id: fancyzhx/yelp_polarity
+  revision: main # The resolved dataset fingerprint is recorded in each run.
+  text_column: text
+  label_column: label
+  raw_label_names: ["1", "2"]
+  # Hugging Face encodes source label strings "1" and "2" as integer IDs 0/1.
+  label_id_to_name:
+    0: negative
+    1: positive
+  source_split: train
+  target_labels: [negative, positive]
+  # A stratified development sample is drawn from the training split. Keep the
+  # dataset's official test split sealed until candidate edits are frozen.
+  examples_per_class: 1000
+  split_role: development
+
+inference:
+  max_length: 128
+  batch_size: 32
+  warmup_batches: 5
+  device: cuda
+  # Baseline phase stores outputs and errors. Activation capture is a separate,
+  # curated pass described in reports/ACTIVATION_STORAGE.md.
+  capture_hidden_states: false
+
+models:
+  - key: bert_tiny_sst2
+    checkpoint: M-FAC/bert-tiny-finetuned-sst2
+    revision: main # Resolve and record the immutable commit before publication.
+    expected_output_labels: [negative, positive] # Verify during checkpoint audit.
+  - key: bert_mini_sst2
+    checkpoint: M-FAC/bert-mini-finetuned-sst2
+    revision: main # Resolve and record the immutable commit before publication.
+    expected_output_labels: [negative, positive] # Verify during checkpoint audit.
+
+paths:
+  unaltered_weights_dir: unaltered_weights
+  reports_dir: reports
